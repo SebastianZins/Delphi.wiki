@@ -1,35 +1,42 @@
+[Zur Projektübersicht](Delphi)
+
+**Zugehörige Issues:**
+
+- [#1 – Bootstrap .NET 10 repository](https://github.com/SebastianZins/Delphi/issues/1)
+- [#2 – Add health endpoint and error handling](https://github.com/SebastianZins/Delphi/issues/2)
+- [#3 – Add MCP endpoint and smoke-test tool](https://github.com/SebastianZins/Delphi/issues/3)
+- [#4 – Share business logic between REST and MCP](https://github.com/SebastianZins/Delphi/issues/4)
+
+> Die konkreten Aufgaben und ihr Status werden in den Issues gepflegt. Diese Seite beschreibt, wie die Issues als zusammenhängender erster Umsetzungsschritt zusammenpassen.
+
 ## Ziel
-Ein minimal lauffähiges .NET-10-Projekt mit REST, MCP, Healthcheck, Tests und Docker erstellen. Noch keine Vault-Schreibfunktionen.
 
-## Vorgehen
-1. Repository `delphi` anlegen; README, `.gitignore` und Lizenz-/Projektmetadaten nach Bedarf.
-2. `src/Delphi.Api` und `tests/Delphi.Api.Tests` anlegen.
-3. REST-API mit `GET /health` erstellen.
-4. Aktuelles MCP-C#-SDK nach offizieller Anleitung einbinden; zunächst ein ungefährliches `ping`-/Status-Tool bereitstellen.
-5. REST- und MCP-Handler von Anfang an auf gemeinsame Services ausrichten.
-6. Logging, Konfiguration und zentrale Fehlerbehandlung ergänzen.
-7. Dockerfile mit passendem .NET-10-SDK-/Runtime-Image bauen.
-8. CI für Restore, Build und Tests hinzufügen.
+Eine lauffähige .NET-10-Anwendung als gemeinsame Basis für REST und MCP erstellen. Beide Schnittstellen sollen von Anfang an in derselben Anwendung liegen und später dieselben fachlichen Services verwenden.
 
-## Strukturvorschlag
-`Api/`, `Mcp/`, `Services/`, `Vault/`, `Search/`, `Configuration/` unter `src/Delphi.Api`. Nicht für jede Klasse vorsorglich Interfaces anlegen; nur sinnvolle Grenzen schaffen.
+## Reihenfolge
 
-## Vorsicht
-- SDK-API und MCP-Transport anhand aktueller Dokumentation prüfen. Nicht annehmen, dass jeder Transport mit der installierten Open-WebUI-Version funktioniert.
-- Keine Secrets in Git, Image oder Logs.
-- Noch keinen Schreibzugriff auf den realen Vault geben.
-- SDK- und Runtime-Version müssen zueinander passen; möglichst reproduzierbare Image-Tags verwenden.
+1. **Projektgrundlage – Issue #1:** `Delphi.Api` anlegen, Projektstruktur und Konfiguration einrichten, Nullable Reference Types und grundlegendes Logging aktivieren.
+2. **REST-Grundlagen – Issue #2:** Health-Endpoint und konsistente Fehlerbehandlung ergänzen.
+3. **MCP-Grundlagen – Issue #3:** MCP-Transport konfigurieren und ein Smoke-Test-Tool bereitstellen.
+4. **Gemeinsame Geschäftslogik – Issue #4:** REST-Endpunkte und MCP-Werkzeuge so anbinden, dass sie dieselben Services aufrufen.
 
-## Tests / Abnahme
-- [ ] `dotnet build` und `dotnet test` erfolgreich
-- [ ] `/health` antwortet
-- [ ] MCP-Testwerkzeug ist aufrufbar
-- [ ] Docker-Build und Containerstart funktionieren
-- [ ] Lokale Startanleitung ist dokumentiert
+## Architekturleitlinien
 
-## Referenzen
-- https://learn.microsoft.com/dotnet/core/whats-new/dotnet-10/overview
-- https://learn.microsoft.com/aspnet/core/web-api/
-- https://github.com/modelcontextprotocol/csharp-sdk
-- https://modelcontextprotocol.io/
-- https://docs.docker.com/build/building/multi-stage/
+- REST und MCP sind Schnittstellen derselben Anwendung, keine getrennten Dienste.
+- Fachliche Operationen liegen in Services und sind nicht an HTTP oder MCP gebunden.
+- Eingabevalidierung und Fehlerabbildung sollen möglichst konsistent sein.
+- Einstellungen wie Vault-Pfad und Laufzeitverhalten werden konfiguriert, nicht in fachlichen Code hart codiert.
+- Docker und CI/CD werden in [Schritt 05 – CI/CD und Deployment](Schritt-05-CI-CD-Deployment) umgesetzt.
+
+## Abnahmekriterien
+
+- [ ] `dotnet build` läuft erfolgreich.
+- [ ] Die Anwendung lässt sich lokal starten.
+- [ ] Health-Endpoint und Fehlerantworten verhalten sich wie dokumentiert.
+- [ ] Ein MCP-Client kann den Endpunkt erreichen und das Smoke-Test-Tool ausführen.
+- [ ] REST und MCP verwenden dieselbe fachliche Service-Schicht.
+- [ ] Der erste Testaufbau ist vorbereitet; die MVP-Testabdeckung wird über [Issue #9](https://github.com/SebastianZins/Delphi/issues/9) vervollständigt.
+
+## Nicht Teil dieses Schritts
+
+Vault-Dateioperationen, Schreibzugriffe und Suche folgen in den nächsten Schritten. Docker-Image, CI/CD und Deployment sind separat in Schritt 05 gebündelt.
