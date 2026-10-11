@@ -1,35 +1,26 @@
-## Ziel
-Dateien und Verzeichnisse im konfigurierten Markdown-Vault auflisten und Markdown-Dateien lesen. Kein Zugriff außerhalb des Vaults.
+[Zur Projektübersicht](Delphi)
 
-## Vorgehen
-1. Vault-Root über Konfiguration/Umgebungsvariable, z. B. `VAULT_ROOT`, setzen.
-2. Beim Start Existenz und Zugriffsrechte prüfen.
-3. Einen zentralen Vault-Service implementieren.
-4. Client-Pfade als relativ behandeln und normalisieren.
-5. Auflösen des absoluten Zielpfads gegen den Vault-Root prüfen.
-6. Verzeichnislisten und Leseoperationen als REST-Endpunkte und MCP-Tools bereitstellen.
-7. Einheitliche Fehler für nicht vorhandene Datei, falschen Typ, unzulässigen Pfad und I/O-Fehler liefern.
+**Zugehörige Issues:**
 
-## Pfadsicherheit
-String-Prefix-Prüfungen allein reichen nicht zwingend. `..`, absolute Pfade, gemischte Trennzeichen und Symlinks berücksichtigen. Festlegen, ob Symlinks überhaupt erlaubt sind; für das MVP sollten Links, die aus dem Vault führen, abgewiesen werden. Der Client darf den Vault-Root nicht selbst bestimmen.
+- [#5](https://github.com/SebastianZins/Delphi/issues/5)
+- [#6](https://github.com/SebastianZins/Delphi/issues/6)
 
-## Tests
-- Datei lesen und Verzeichnis auflisten
-- leeres Verzeichnis und nicht vorhandene Datei
-- `../`-Traversal und absolute Pfade
-- Symlink nach außerhalb
-- Dateiname mit Umlauten und Leerzeichen
-- Zugriff auf Verzeichnis, wo eine Datei erwartet wird
+> Aufgaben und Status werden in den Issues gepflegt. Dieses Wiki hält Ziel, Kontext und Abnahmekriterien fest.
 
-## Vorsicht
-Nur `.md`-Dateien anbieten, sofern kein anderer Bedarf bestätigt wurde. Inhalte nicht vollständig in Logs schreiben. Ergebnisse möglichst mit relativem Pfad zurückgeben. Tests nur in einem temporären Vault.
+## Ziel und Vorgehen
 
-## Abnahme
-- [ ] REST und MCP lesen dieselben Inhalte
-- [ ] Dateiliste und Dateiinhalte korrekt
-- [ ] Zugriff außerhalb des Vaults blockiert
-- [ ] Fehler klar und nicht als Erfolg dargestellt
+**Ziel:** Dateien und Verzeichnisse im Vault lesen und auflisten.
 
-## Referenzen
-- https://learn.microsoft.com/dotnet/api/system.io.path
-- https://learn.microsoft.com/aspnet/core/web-api/
+Aufgaben:
+- Vault-Pfad konfigurierbar machen.
+- Dateien und Verzeichnisse relativ zum Vault adressieren.
+- Verzeichnisse auflisten und Markdown-Dateien lesen.
+- Pfade normalisieren und Zugriffe außerhalb des Vaults ablehnen.
+- Fehler für nicht vorhandene Dateien, ungültige Pfade und fehlende Berechtigungen verständlich zurückgeben.
+- Dateizugriff über einen zentralen Service kapseln.
+
+**Abnahmekriterien:**
+- REST und MCP liefern dieselben Dateiinhalte.
+- Das LLM kann Dateien und Verzeichnisse finden und Markdown-Inhalte lesen.
+- Der Zugriff ist auf den Vault begrenzt.
+- Fehlerfälle liefern klare Fehlermeldungen statt falscher Erfolgsmeldungen.
