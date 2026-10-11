@@ -1,33 +1,25 @@
-## Ziel
-Markdown-Dateien ohne Datenbankindex durchsuchen. Neue und ergänzte Inhalte sollen unmittelbar auffindbar sein.
+[Zur Projektübersicht](Delphi)
 
-## Ergebnisformat
-Mindestens relativer Dateipfad und passender Textausschnitt; optional Zeilennummer und nachvollziehbarer Score. Trefferzahl begrenzen und stabil sortieren.
+**Zugehörige Issues:**
 
-## Vorgehen
-1. `SearchService` mit klarer Schnittstelle anlegen.
-2. Nur Markdown-Dateien unter dem Vault durchsuchen.
-3. Suchsemantik festlegen: Groß-/Kleinschreibung, mehrere Begriffe, Phrasen und leere Abfrage.
-4. Treffer-Snippets erzeugen statt vollständige Dokumente für jede Suche zurückzugeben.
-5. Ergebniszahl begrenzen; deterministische Sortierung.
-6. Service-Schnittstelle so wählen, dass später SQLite/FTS5 implementiert werden kann, ohne REST/MCP zu ändern.
+- [#8](https://github.com/SebastianZins/Delphi/issues/8)
 
-## Vorsicht
-- Direkte Textsuche ist keine semantische Suche: Synonyme ohne gemeinsame Begriffe werden nicht zuverlässig gefunden.
-- Nicht den ganzen Vault als Antwort zurückgeben.
-- Temporäre Dateien und nicht erlaubte Dateitypen ausschließen.
-- Fehler beim Lesen einzelner Dateien nachvollziehbar behandeln.
+> Aufgaben und Status werden in den Issues gepflegt. Dieses Wiki hält Ziel, Kontext und Abnahmekriterien fest.
 
-## Tests / Abnahme
-- [ ] Treffer und keine Treffer
-- [ ] mehrere Treffer und Unterordner
-- [ ] neue/ergänzte Datei sofort auffindbar
-- [ ] leere Anfrage und viele Treffer
-- [ ] Pfad und Kontext in Ergebnissen
-- [ ] REST und MCP verwenden denselben Suchservice
+## Ziel und Vorgehen
 
-## Später
-SQLite FTS5 erst ergänzen, wenn die direkte Suche funktioniert und der Nutzen eines Indexes klar ist.
+**Ziel:** Relevante Markdown-Dateien ohne Datenbankindex auffinden.
 
-## Referenz
-- https://learn.microsoft.com/dotnet/standard/io/
+Aufgaben:
+- Markdown-Dateien im Vault durchsuchen.
+- Suchbegriffe und Treffer nachvollziehbar behandeln.
+- Treffer mit Dateipfad und passendem Textausschnitt zurückgeben.
+- Suchergebnisse begrenzen und deterministisch sortieren.
+- Dateien, die gerade erstellt oder ergänzt wurden, direkt in der Suche berücksichtigen.
+- Die Suchlogik hinter einer Service-Schnittstelle kapseln, damit später SQLite verwendet werden kann.
+
+**Abnahmekriterien:**
+- Begriffe werden in bestehenden und neu geschriebenen Dateien gefunden.
+- Die Treffer enthalten Pfad und relevanten Textausschnitt.
+- Änderungen am Vault werden ohne manuellen Indexaufbau sichtbar.
+- Die Suche bleibt bei einem leeren Vault oder nicht gefundenen Begriffen stabil.
