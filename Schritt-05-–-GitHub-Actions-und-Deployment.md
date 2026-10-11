@@ -1,44 +1,31 @@
-## Ziel
-Delphi reproduzierbar bauen, testen, als Image veröffentlichen und auf Atlas aktualisieren.
+[Zur Projektübersicht](Delphi)
 
-## Vorab klären
-- Welcher Branch deployt?
-- Wird die GitHub Container Registry verwendet?
-- Kann Atlas selbst pullen oder braucht es einen self-hosted Runner bzw. einen Pull-basierten Deploy-Mechanismus?
-- Wie werden Registry-Zugangsdaten sicher hinterlegt?
-- Wie sieht Healthcheck und Rollback aus?
+**Zugehörige Issues:**
 
-Nicht voraussetzen, dass GitHub-hosted Runner Atlas direkt erreichen können.
+- [#10](https://github.com/SebastianZins/Delphi/issues/10)
+- [#11](https://github.com/SebastianZins/Delphi/issues/11)
+- [#12](https://github.com/SebastianZins/Delphi/issues/12)
 
-## Pipeline
-1. Checkout und .NET-10-SDK einrichten
-2. Restore, Release-Build und Tests
-3. Docker-Image bauen
-4. Image eindeutig mit Commit-SHA taggen und veröffentlichen
-5. Deployment nur bei erfolgreichem Build/Test
-6. Container aktualisieren und Healthcheck prüfen
-7. Logs und Rückfallmöglichkeit dokumentieren
+> Aufgaben und Status werden in den Issues gepflegt. Dieses Wiki hält Ziel, Kontext und Abnahmekriterien fest.
 
-## Docker / Persistenz
-- Vault als persistentes Bind-Mount/Volume einbinden, nie ins Image kopieren.
-- Dienst an `brain_net` anschließen.
-- Keine unnötigen Host-Ports veröffentlichen.
-- Konfiguration über Umgebung; Secrets nicht ins Repository oder Image.
-- Passende Dateirechte und Container-UID/GID prüfen.
-- Eindeutige Image-Tags statt ausschließlich `latest`.
+## Ziel und Vorgehen
 
-## Migration
-Python-Dienste bleiben parallel aktiv, bis Delphi erfolgreich End-to-End getestet wurde. Erst dann Open WebUI umstellen und alte Dienste abschalten.
+**Ziel:** Delphi reproduzierbar bauen und auf dem Server bereitstellen.
 
-## Abnahme
-- [ ] CI baut und testet
-- [ ] fehlerhafte Tests verhindern Deployment
-- [ ] Atlas bezieht das Image zuverlässig
-- [ ] Vault bleibt bei Updates erhalten
-- [ ] Healthcheck erfolgreich
-- [ ] Rollback ist nachvollziehbar
+Aufgaben:
+- GitHub-Actions-Workflow für Restore, Build und Tests erstellen.
+- Docker-Image bauen und in einer Registry bereitstellen.
+- Atlas so konfigurieren, dass das Image aktualisiert und der Container neu gestartet werden kann.
+- Den Dienst in `brain_net` einbinden.
+- Den Vault persistent und mit passenden Dateirechten mounten.
+- Healthcheck und einfache Prüfung nach dem Deployment einrichten.
+- Konfiguration und Secrets über GitHub Secrets bzw. die Serverumgebung verwalten.
 
-## Referenzen
-- https://docs.github.com/actions
-- https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-container-registry
-- https://docs.docker.com/compose/
+**Abnahmekriterien:**
+- Ein erfolgreicher Push auf den festgelegten Deployment-Branch startet den Build- und Deployment-Prozess.
+- Ein fehlerhafter Build wird nicht ausgerollt.
+- Der Container startet nach einem Deployment mit Zugriff auf den vorhandenen Vault.
+- Markdown-Dateien bleiben bei Image-Updates erhalten.
+- Der Dienst ist nur über die vorgesehenen internen Verbindungen erreichbar; es wird kein unnötiger Host-Port veröffentlicht.
+
+**Reihenfolgehinweis:** Die ersten Schritte können lokal umgesetzt werden. Das produktive Deployment wird spätestens nach erfolgreichem Datei- und Suchtest abgeschlossen. Bis Delphi zuverlässig funktioniert, bleiben die Python-Dienste verfügbar.
