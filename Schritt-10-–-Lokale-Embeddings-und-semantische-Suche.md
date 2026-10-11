@@ -1,39 +1,25 @@
-## Ziel
-Inhaltlich passende Notizen auch bei abweichender Wortwahl finden. Embeddings lokal über Ollama erzeugen; keine externe API voraussetzen.
+[Zur Projektübersicht](Delphi)
 
-## Modell-Evaluation
-`nomic-embed-text` ist ein Kandidat, keine endgültige Festlegung. Modellversion, Lizenz, Vektordimension, Speicherbedarf, Qualität und CPU-Leistung auf Atlas prüfen.
+**Zugehörige Issues:**
 
-## Vorgehen
-1. Lokales Modell über Ollama bereitstellen.
-2. Repräsentative Notizen und Suchanfragen zusammenstellen.
-3. Latenz, Durchsatz und Trefferqualität messen.
-4. Embedding-Erzeugung hinter einem Service kapseln.
-5. Vektoren mit Dateipfad, Chunk-ID und Inhaltshash verknüpfen.
-6. Geänderte Dateien neu einbetten; gelöschte Inhalte entfernen.
-7. Vollständigen Rebuild unterstützen.
-8. Semantische Suche zunächst getrennt von Volltextsuche anbieten.
-9. Ergebnisse vergleichen; hybride Suche nur bei nachgewiesenem Nutzen ergänzen.
+- [#17](https://github.com/SebastianZins/Delphi/issues/17)
 
-## Chunking und Speicher
-Lange Dateien ggf. entlang von Überschriften und Absätzen teilen. Jeder Chunk muss auf Ursprungsdatei und Abschnitt zurückführbar sein. Speicherlösung nach realistischer Vault-Größe wählen; nicht vorschnell eine zusätzliche Vektordatenbank einführen.
+> Aufgaben und Status werden in den Issues gepflegt. Dieses Wiki hält Ziel, Kontext und Abnahmekriterien fest.
 
-## Tests und Evaluation
-Testmenge mit erwarteten Treffern, Synonymen, ähnlichen falschen Dokumenten, kurzen/l langen Dateien und deutschen Begriffen anlegen. Qualität nicht an einem Einzelfall bewerten.
+## Ziel und Vorgehen
 
-## Vorsicht
-- Ollama-Ausfälle dürfen keinen Index als aktuell markieren, obwohl Embeddings fehlen.
-- Inhaltshashes verhindern unnötige Neuberechnung.
-- Modellwechsel kann inkompatible Vektoren erzeugen; Modellkennung und Dimension mit speichern.
-- Markdown bleibt die Quelle der Wahrheit.
+**Ziel:** Inhalte auch dann finden, wenn die Suchanfrage andere Begriffe als die Markdown-Datei verwendet.
 
-## Abnahme
-- [ ] Embeddings lokal erzeugt
-- [ ] Leistung auf Atlas gemessen
-- [ ] Updates und Löschungen konsistent
-- [ ] Neuaufbau möglich
-- [ ] Suchqualität dokumentiert
+Aufgaben:
+- Lokales Embedding-Modell über Ollama evaluieren, zunächst `nomic-embed-text` als Kandidat.
+- Geschwindigkeit, Speicherbedarf und Qualität auf Atlas testen.
+- Embeddings als abgeleitete Daten speichern und mit Dateiversion bzw. Inhaltssignatur verknüpfen.
+- Neuindexierung bei Inhaltsänderungen ermöglichen.
+- Semantische Suche zunächst getrennt von der Volltextsuche testen.
+- Später beide Sucharten kombinieren, falls die Ergebnisse dadurch besser werden.
 
-## Referenzen
-- https://docs.ollama.com/api
-- https://docs.ollama.com/capabilities/embeddings
+**Abnahmekriterien:**
+- Die Embedding-Erzeugung benötigt keinen externen Dienst.
+- Veraltete Embeddings werden erkannt und aktualisiert.
+- Embeddings können aus Markdown-Inhalten neu aufgebaut werden.
+- Die Qualität wird anhand konkreter Suchbeispiele bewertet, bevor semantische Suche zum Standard wird.
