@@ -1,29 +1,24 @@
-## Ziel
-Inhalte konsistenter machen und bestehende Notizen kontrolliert verändern.
+[Zur Projektübersicht](Delphi)
 
-## Normalisierung
-Vor Implementierung Regeln und Beispiele festlegen. Denkbare Regeln: Zeilenenden vereinheitlichen, Leerzeichen am Zeilenende entfernen und übermäßige Leerzeilen behandeln. Unicode-Normalisierung nur bei konkretem Bedarf. Keine ungefragte Umformulierung und keine Beschädigung von Frontmatter, Tabellen, Links oder Codeblöcken.
+**Zugehörige Issues:**
 
-## Gezielte Bearbeitung
-Separate Operationen vorsehen, z. B. Abschnitt anhand einer eindeutigen Überschrift ersetzen oder exaktes Textfragment ersetzen. Keine mehrdeutige universelle „edit anything“-Operation.
+- [#15](https://github.com/SebastianZins/Delphi/issues/15)
 
-Ablauf:
-1. Datei lesen.
-2. Zielstelle suchen.
-3. Prüfen, ob genau ein Treffer vorliegt.
-4. Bei null oder mehreren Treffern abbrechen.
-5. Änderung schreiben.
-6. Datei erneut lesen und Ergebnis verifizieren.
+> Aufgaben und Status werden in den Issues gepflegt. Dieses Wiki hält Ziel, Kontext und Abnahmekriterien fest.
 
-## Vorsicht
-- Vorherige Version über Git oder eine andere Wiederherstellungsmöglichkeit schützen.
-- Änderungen nur innerhalb des Vaults.
-- Mehrdeutigkeit nicht erraten.
-- Tests mit LF/CRLF, Umlauten, Frontmatter, Tabellen und Codeblöcken durchführen.
+## Ziel und Vorgehen
 
-## Abnahme
-- [ ] Regeln sind spezifiziert und deterministisch
-- [ ] eindeutige Zielstelle wird geändert
-- [ ] null/mehrere Treffer führen zu klarem Fehler
-- [ ] Ergebnis wird erneut gelesen
-- [ ] Markdown-Struktur bleibt erhalten
+**Ziel:** Inhalte konsistenter machen und bestehende Notizen kontrolliert verändern.
+
+Aufgaben:
+- Regeln zur Textnormalisierung definieren und mit Beispielen testen.
+- Gezieltes Ersetzen von Abschnitten implementieren.
+- Eindeutigkeit der Zielstelle prüfen; bei mehreren Treffern abbrechen, statt unklar zu ändern.
+- Vor Änderungen den bisherigen Inhalt sichern oder eine geeignete Wiederherstellungsmöglichkeit vorsehen.
+- Änderungen nach dem Schreiben erneut lesen und verifizieren.
+
+**Abnahmekriterien:**
+- Normalisierung ist deterministisch und verändert Inhalte nicht ungewollt.
+- Eine Änderung wird nur durchgeführt, wenn die Zielstelle eindeutig ist.
+- Mehrdeutige oder nicht gefundene Abschnitte erzeugen einen klaren Fehler.
+- Die gespeicherte Änderung kann anschließend verifiziert werden.
