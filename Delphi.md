@@ -57,4 +57,4 @@ Ein erfolgreicher Tool-Aufruf muss den tatsächlichen Schreibvorgang bestätigen
 
 ## Projektplanung
 
-Vorgeschlagene Milestone-Gruppierung und Issue-Zuordnung: [Meilensteine](Meilensteine). Diese Datei ist die Planungsvorlage; sie erzeugt keine nativen GitHub-Milestones automatisch.
+Vorgeschlagene Milestone-Gruppierung und Issue-Zuordnung: [Meilensteine](https://github.com/SebastianZins/Delphi/milestones). Diese Datei ist die Planungsvorlage; sie erzeugt keine nativen GitHub-Milestones automatisch.
