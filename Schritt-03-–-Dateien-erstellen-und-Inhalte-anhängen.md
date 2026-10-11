@@ -1,33 +1,26 @@
-## Ziel
-Die bisherigen grundlegenden Python-Schreibfunktionen ersetzen: neue Markdown-Datei anlegen und Inhalt an eine bestehende Datei anhängen.
+[Zur Projektübersicht](Delphi)
 
-## API-Verhalten
-- `create_note`: erstellt eine neue Datei und schlägt fehl, wenn der Pfad bereits existiert.
-- `append_note`: ergänzt eine bestehende Datei.
-- REST und MCP verwenden dieselben Services; Namen und Schema nach Implementierung dokumentieren.
+**Zugehörige Issues:**
 
-## Vorgehen
-1. Pfad, Dateiendung und Inhalt validieren.
-2. Zielpfad mit demselben Vault-Service wie beim Lesen auflösen.
-3. Beim Erstellen eine Dateioperation verwenden, die vorhandene Dateien nicht überschreibt.
-4. Beim Anhängen Existenz, Typ und Schreibrechte prüfen.
-5. Zeilenumbruch-Verhalten explizit definieren. Inhalte nicht unbemerkt in einen einzigen Absatz umformen.
-6. Status und relativen Pfad zurückgeben.
-7. Nach Schreiboperation in Integrationstests erneut lesen und Inhalt vergleichen.
+- [#7](https://github.com/SebastianZins/Delphi/issues/7)
 
-## Vorsicht
-- Das frühere Python-Testverhalten zeigte, dass ein Modell Text als einen langen Absatz anhängen kann. Delphi sollte Eingaben nicht heimlich umformatieren, aber Zeilenumbrüche und optionalen Trenner dokumentieren.
-- Nebenläufige Schreibvorgänge können kollidieren. Konkurrenzverhalten dokumentieren und bei Bedarf pro Datei synchronisieren.
-- I/O-Fehler, volle Datenträger, fehlende Berechtigungen und bestehende Dateien sauber behandeln.
-- Keine Erfolgsmeldung allein aufgrund einer geplanten Aktion.
+> Aufgaben und Status werden in den Issues gepflegt. Dieses Wiki hält Ziel, Kontext und Abnahmekriterien fest.
 
-## Tests / Abnahme
-- [ ] Datei neu erstellen
-- [ ] bestehende Datei wird nicht überschrieben
-- [ ] Text an vorhandene Datei anhängen
-- [ ] Zeilenumbrüche korrekt
-- [ ] REST und MCP geben eindeutiges Resultat
-- [ ] erneutes Lesen bestätigt gespeicherten Inhalt
+## Ziel und Vorgehen
 
-## Referenz
-- https://learn.microsoft.com/dotnet/api/system.io.file
+**Ziel:** Die beiden Schreibfunktionen aus dem bisherigen Python-Dienst ersetzen.
+
+Aufgaben:
+- Neue Markdown-Dateien erstellen.
+- Vorhandene Dateien um Inhalte ergänzen.
+- Keine bestehende Datei stillschweigend überschreiben, wenn eine neue Datei erstellt werden soll.
+- Eingaben und Zielpfade validieren.
+- Ergebnisse mit Pfad und Status zurückgeben.
+- Schreiboperationen nach Möglichkeit atomar ausführen.
+- Nach kritischen Schreibvorgängen den gespeicherten Inhalt erneut lesen und überprüfen.
+
+**Abnahmekriterien:**
+- Neue Dateien und Ergänzungen funktionieren über REST und MCP.
+- Ein erneutes Lesen bestätigt den tatsächlich gespeicherten Inhalt.
+- Fehler werden als Fehler gemeldet; Delphi behauptet keinen erfolgreichen Schreibvorgang, wenn dieser nicht stattgefunden hat.
+- Ein vorhandener Dateiname führt beim Erstellen nicht zu einem unbemerkten Überschreiben.
