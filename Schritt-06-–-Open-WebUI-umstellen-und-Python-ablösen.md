@@ -1,33 +1,24 @@
-## Ziel
-Open WebUI verwendet Delphi als MCP-Anbieter. Python-Dienste werden erst nach erfolgreicher Abnahme abgeschaltet.
+[Zur Projektübersicht](Delphi)
 
-## Vorgehen
-1. MCP-Endpunkt aus dem Open-WebUI-Container erreichbar machen.
-2. Kompatiblen MCP-Transport für die installierte Open-WebUI-Version bestätigen.
-3. Vorherige Python-MCP-Konfiguration sichern.
-4. Tool-Namen, Beschreibungen, Eingaben, Ausgaben und Fehlerfälle prüfen.
-5. Open WebUI auf Delphi umstellen.
-6. End-to-End-Testfälle ausführen.
-7. Bei Problemen zurückschalten; Python-Dienste erst nach stabiler Beobachtungsphase abschalten.
+**Zugehörige Issues:**
 
-## Testfälle
-- Vault auflisten
-- vorhandene Testdatei lesen
-- bekannten Begriff suchen
-- Testnotiz erstellen
-- Datei erneut lesen
-- Inhalt ergänzen und erneut lesen
-- vorhandenen Dateinamen und Suchbegriff ohne Treffer testen
+- [#13](https://github.com/SebastianZins/Delphi/issues/13)
 
-Alle Schreibtests verwenden einen dedizierten Testpfad. Keine produktiven Notizen für Smoke-Tests verändern.
+> Aufgaben und Status werden in den Issues gepflegt. Dieses Wiki hält Ziel, Kontext und Abnahmekriterien fest.
 
-## Werkzeugbeschreibungen
-Beschreiben, wann ein Tool zu verwenden ist, welche Parameter erforderlich sind und was bei existierenden/fehlenden Dateien passiert. Erfolg und Fehler müssen für das Modell eindeutig sein. Das LLM darf nicht aus einer Absicht auf einen erfolgreichen Schreibvorgang schließen.
+## Ziel und Vorgehen
 
-## Abnahme
-- [ ] Open WebUI erkennt Delphi-Tools
-- [ ] Lese- und Suchaufrufe funktionieren
-- [ ] Schreibvorgänge werden erneut gelesen
-- [ ] Fehlerfälle korrekt behandelt
-- [ ] Rückfallmöglichkeit bleibt bis zur Abnahme erhalten
-- [ ] alte Python-Dienste erst danach abgeschaltet
+**Ziel:** Die tatsächlichen LLM-Workflows auf Delphi umstellen.
+
+Aufgaben:
+- MCP-Verbindung in Open WebUI auf Delphi umstellen.
+- Verfügbare Werkzeuge und deren Beschreibungen prüfen.
+- Lesen, Erstellen, Ergänzen und Suchen anhand konkreter Testfälle prüfen.
+- Sicherstellen, dass das Modell Werkzeugergebnisse korrekt interpretiert und Fehler nicht als Erfolg darstellt.
+- Alte Python-Dienste erst nach erfolgreicher Prüfung abschalten.
+
+**Abnahmekriterien:**
+- Open WebUI kann die Delphi-Werkzeuge aufrufen.
+- Die Werkzeugantworten sind für das LLM eindeutig.
+- Ein Testablauf kann eine Notiz suchen, lesen, erstellen oder ergänzen und das Ergebnis erneut lesen.
+- Die alten Python-Dienste werden nicht mehr für dieselben Funktionen benötigt.
