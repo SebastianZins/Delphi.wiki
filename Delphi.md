@@ -17,3 +17,6 @@
 - 🟡 [Schritt 11: Autorisierung und Erweiterungen](Schritt-11-–-Autorisierung-und-weitere-Funktionen)
 
 Status: 🟢 abgeschlossen · 🟡 geplant/offen · 🔴 blockiert/Problem
+
+
+_Dokumentation und Projektplan wurde mit KI erstellt_
