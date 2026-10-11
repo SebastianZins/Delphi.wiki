@@ -1,37 +1,20 @@
-## Ziel
-Delphi für weitere Clients und wachsende Anforderungen vorbereiten. Autorisierung ist nicht Teil des MVP.
+[Zur Projektübersicht](Delphi)
 
-## Bis dahin
-- Dienst nicht unnötig auf Host-Ports veröffentlichen.
-- Zugriff auf internes Docker-Netzwerk begrenzen.
-- „Lokal“ nicht mit vollständiger Sicherheit gleichsetzen.
-- REST- und MCP-Zugriffspunkte dokumentieren, damit später beide geschützt werden.
+**Zugehörige Issues:**
 
-## Vor Umsetzung klären
-- Welche Clients greifen zu?
-- Gemeinsamer API-Schlüssel oder individuelle Identitäten?
-- Getrennte Rechte für Lesen, Schreiben und Löschen?
-- Secret-Rotation und Audit-Logs?
-- Wie wird der konkrete MCP-Transport authentifiziert?
+- [#18](https://github.com/SebastianZins/Delphi/issues/18)
 
-## Mögliche spätere Funktionen
-- automatische Klassifizierung und Sortierung
-- Vorschläge für interne Verlinkungen
-- Änderungsverlauf/Git-Integration
-- Backup und Wiederherstellung
-- Metriken und Diagnostik
-- differenzierte Rechte für schreibende Tools
+> Aufgaben und Status werden in den Issues gepflegt. Dieses Wiki hält Ziel, Kontext und Abnahmekriterien fest.
 
-Neue Funktionen erst aufnehmen, wenn ein konkreter Anwendungsfall und prüfbare Abnahmekriterien vorliegen. Die Dateiverwaltung muss deterministisch bleiben.
+## Ziel und Vorgehen
 
-## Abnahme
-- [ ] Clients und Bedrohungsmodell beschrieben
-- [ ] REST und MCP berücksichtigt
-- [ ] Rechte passend zu Operationen definiert
-- [ ] Secrets nicht im Repository
-- [ ] Erweiterungen haben Tests und klare Anforderungen
+**Ziel:** Delphi für spätere Nutzung durch weitere Clients oder Dienste vorbereiten.
 
-## Referenzen
-- https://learn.microsoft.com/aspnet/core/security/
-- https://modelcontextprotocol.io/
-- https://docs.docker.com/engine/security/
+Mögliche spätere Aufgaben:
+- Authentifizierung und Autorisierung ergänzen.
+- Schreib- und Löschrechte differenzieren.
+- Automatische Sortierung und Klassifizierung von Notizen.
+- Zusätzliche Werkzeuge für Wissensverknüpfung und Pflege des Wissensmodells.
+- Überwachung, Backups und Wiederherstellung weiter ausbauen.
+
+Dieser Schritt beginnt erst, wenn die vorherigen Funktionen stabil sind und konkrete Anforderungen vorliegen.
