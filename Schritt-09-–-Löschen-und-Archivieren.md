@@ -1,33 +1,25 @@
-## Ziel
-Dateien kontrolliert aus dem aktiven Wissensbestand entfernen oder reversibel archivieren.
+[Zur Projektübersicht](Delphi)
 
-## Vorher entscheiden
-Permanentes Löschen und Archivieren sind unterschiedliche Funktionen. Vor Implementierung festlegen:
-- welche Dateitypen erlaubt sind,
-- ob nur einzelne Dateien oder auch Ordner betroffen sein dürfen,
-- ob Archivierung bevorzugt wird,
-- wie Namenskollisionen behandelt werden,
-- wie spätere SQLite-Einträge und Embeddings bereinigt werden,
-- welche Bestätigung das Tool benötigt.
+**Zugehörige Issues:**
 
-## Vorgehen
-1. API-Vertrag für Löschen und Archivieren festlegen.
-2. Pfad, Existenz und Dateityp prüfen.
-3. Nur Dateien innerhalb des Vaults akzeptieren.
-4. Operation ausführen und tatsächlichen Status zurückgeben.
-5. Bei Archivierung Zielpfad und Kollisionen behandeln.
-6. Indexänderung sofort durchführen oder Synchronisierung markieren.
-7. Nur in einem temporären Test-Vault testen.
+- [#16](https://github.com/SebastianZins/Delphi/issues/16)
 
-## Vorsicht
-- Kein rekursives Löschen von Verzeichnissen in der ersten Version.
-- Kein Überschreiben eines vorhandenen Archivziels.
-- Erfolg nur melden, wenn die Datei wirklich entfernt/verschoben wurde.
-- Pfadvalidierung aus dem Vault-Service wiederverwenden.
+> Aufgaben und Status werden in den Issues gepflegt. Dieses Wiki hält Ziel, Kontext und Abnahmekriterien fest.
 
-## Abnahme
-- [ ] Semantik dokumentiert
-- [ ] nur erlaubte Dateien betroffen
-- [ ] Fehler und Konflikte eindeutig
-- [ ] tatsächlicher Zustand geprüft
-- [ ] späterer Suchindex bleibt konsistent
+## Ziel und Vorgehen
+
+**Ziel:** Dateien kontrolliert entfernen oder aus dem aktiven Wissensbestand nehmen.
+
+Die genaue Löschstrategie wird vor der Implementierung festgelegt. Permanentes Löschen und Archivieren sollen nicht stillschweigend gleichgesetzt werden.
+
+Aufgaben:
+- Verhalten für Löschen und optionales Archivieren festlegen.
+- Pfad- und Existenzprüfung implementieren.
+- Ergebnis und Fehler eindeutig zurückgeben.
+- SQLite-Index und spätere Embeddings konsistent aktualisieren.
+- Tests für nicht vorhandene Dateien und unzulässige Pfade ergänzen.
+
+**Abnahmekriterien:**
+- Löschoperationen betreffen ausschließlich erlaubte Dateien im Vault.
+- Die API meldet den tatsächlichen Zustand.
+- Der Suchindex enthält keine gelöschten Inhalte mehr.
